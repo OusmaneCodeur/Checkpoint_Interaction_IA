@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <!-- Métadonnées et titre de la page -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galerie de Produits</title>
+    <!-- Styles intégrés: mise en page, thème clair/sombre et animations -->
+    <style>
+        /* ---- Variables de thème (couleurs) ---- */
+        :root {
+            --bg-color: #ffffff;
+            --text-color: #000000;
+            --card-bg: #f5f5f5;
+        }
+
+        /* ---- Variante sombre appliquée au body ---- */
+        body.dark {
+            --bg-color: #121212;
+            --text-color: #ffffff;
+            --card-bg: #1e1e1e;
+        }
+
+        /* ---- Style global du body ---- */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            transition: background-color 0.5s, color 0.5s;
+        }
+
+        /* ---- En-tête: titre + bouton de thème ---- */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            background: var(--card-bg);
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        /* ---- Bouton de bascule du thème ---- */
+        .theme-toggle {
+            cursor: pointer;
+            background: none;
+            border: 2px solid var(--text-color);
+            color: var(--text-color);
+            border-radius: 20px;
+            padding: 5px 15px;
+            transition: all 0.3s;
+        }
+
+        .theme-toggle:hover {
+            background: var(--text-color);
+            color: var(--bg-color);
+        }
+
+        /* ---- Grille responsive de la galerie ---- */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            padding: 40px;
+        }
+
+        /* ---- Carte produit: conteneur avec animation d'apparition ---- */
+        .card {
+            background: var(--card-bg);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            opacity: 0;
+            animation: fadeIn 1s forwards;
+        }
+
+        .card:nth-child(1) {
+            animation-delay: 0.2s;
+        }
+
+        .card:nth-child(2) {
+            animation-delay: 0.4s;
+        }
+
+        .card:nth-child(3) {
+            animation-delay: 0.6s;
+        }
+
+        /* ---- Effet de survol sur les cartes ---- */
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        /* ---- Image de la carte: recadrage responsive ---- */
+        .card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        /* ---- Contenu textuel de la carte ---- */
+        .card-content {
+            padding: 15px;
+            text-align: center;
+        }
+
+        .card-content h3 {
+            margin: 10px 0;
+        }
+
+        .card-content p {
+            font-size: 14px;
+            opacity: 0.8;
+        }
+
+        /* ---- Animation d'apparition progressive ---- */
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- En-tête du site: titre et bouton mode sombre/clair -->
+    <header>
+        <h1>Galerie de Produits</h1>
+        <button class="theme-toggle">🌙 Mode Sombre</button>
+    </header>
+
+    <!-- Galerie principale: cartes de produits -->
+    <main class="gallery">
+        <div class="card">
+            <img src="https://avatars.mds.yandex.net/i?id=fda983a9e6fc8c7ef82b031f921ba327325bc99e-4255692-images-thumbs&n=13" alt="Apple iPad">
+            <div class="card-content">
+                <h3>Apple iPad</h3>
+                <p>Tablette iPad élégante, idéale pour le multimédia et la productivité.</p>
+            </div>
+        </div>
+        <div class="card">
+            <img src="https://avatars.mds.yandex.net/i?id=7795fbd47655e0df1cf17fb81277a5d5611ffc92-9182252-images-thumbs&n=13" alt="Apple MacBook">
+            <div class="card-content">
+                <h3>Apple MacBook</h3>
+                <p>Ordinateur portable MacBook performant, fin et fiable pour le travail.</p>
+            </div>
+        </div>
+        <div class="card">
+            <img src="https://avatars.mds.yandex.net/i?id=faeb02e8452394a8b7cc8b1fdb73c1fc8fb3bc99-10807918-images-thumbs&n=13" alt="Huawei MateBook">
+            <div class="card-content">
+                <h3>Huawei MateBook</h3>
+                <p>Ultrabook Huawei MateBook, léger et polyvalent pour un usage quotidien.</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Script: bascule du thème et mise à jour du libellé -->
+    <script>
+        const toggle = document.querySelector('.theme-toggle');
+        toggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark');
+            toggle.textContent =
+                document.body.classList.contains('dark')
+                    ? '☀️ Mode Clair'
+                    : '🌙 Mode Sombre';
+        });
+    </script>
+</body>
+
+</html> 
